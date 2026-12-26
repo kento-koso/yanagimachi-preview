@@ -237,16 +237,29 @@ footer .maru+p{margin-top:1.4em}
 #akeru img{margin-bottom:10px;background:var(--sign)}
 .yk{text-align:center;padding:44px var(--pad) 0}
 .yk[hidden]{display:none}
-.yoka{width:104px;height:104px;border-radius:50%;border:1px solid var(--red);background:#fff;color:var(--red);font:inherit;font-size:19px;letter-spacing:.12em;text-indent:.12em;cursor:pointer;transition:background .25s,color .25s,transform .25s}
-.yoka:active{transform:scale(.94)}
-.yoka.on{background:var(--red);color:#fff;cursor:default}
-.album .yoka{width:auto;height:auto;border-radius:22px;font-size:13px;line-height:1;padding:12px 18px;margin-top:10px;background:none}
-.album .yoka[hidden]{display:none}
-.album .yoka.on{background:var(--red)}
+/* よかね：大丸の印を、判子のように捺す */
+.yoka{display:inline-flex;align-items:center;gap:9px;border:0;padding:6px 8px 6px 0;background:none;color:var(--ink);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.yoka[hidden]{display:none}
+.yoka i{position:relative;flex:none;width:44px;transition:transform .2s}
+.yoka svg{overflow:visible}
+.yoka em{font-style:normal;font-size:14px;line-height:1;letter-spacing:.1em}
+.wa{fill:var(--wa,#fff);stroke:var(--red)}.dai{fill:var(--dai,var(--red))}
+.yoka:active i{transform:scale(.86)}
+.yoka.on{--wa:var(--red);--dai:#fff;color:var(--red);cursor:default}
+.yoka.on i{transform:rotate(-14deg)}
+.yoka i::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--red);opacity:0}
+.yoka.pon i{animation:pon .5s cubic-bezier(.2,.9,.3,1)}
+.yoka.pon i::after{animation:wa .75s .16s ease-out}
+@keyframes pon{0%{transform:scale(1.75) rotate(8deg);opacity:.35}38%{transform:scale(.84) rotate(-17deg);opacity:1}62%{transform:scale(1.09) rotate(-12deg)}100%{transform:rotate(-14deg)}}
+@keyframes wa{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+.album .yoka{margin-top:8px}
+.yk .yoka{flex-direction:column;gap:14px;padding:0 20px}
+.yk .yoka i{width:104px}
+.yk .yoka em{font-size:18px;text-indent:.1em}
 .yk span{display:block;min-height:2em;margin-top:12px;font-size:12px;color:var(--sub)}
 .tojiru{position:fixed;top:12px;right:14px;z-index:1;border:0;border-radius:20px;background:rgba(255,255,255,.92);color:inherit;font:inherit;font-size:13px;line-height:1;padding:14px 16px;cursor:pointer}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after{transition:none!important;animation:none!important}}
 @media print{.tsuite,.mb{display:none}}
 
 /* 広い画面 */
@@ -318,4 +331,5 @@ footer .maru+p{margin-top:1.4em}
  .iri a{display:block;border:0;padding:0}.iri a::after{top:auto;bottom:22px}
  .iri img{margin-bottom:16px;transition:opacity .3s}.iri a:hover img{opacity:.8}.iri a:hover b{color:var(--red)}
  .iri span{display:block;font-size:13px;padding-right:30px}.iri b{font-size:18px}
+ .yoka:not(.on):hover i{transform:rotate(-8deg) scale(1.08)}
 }
