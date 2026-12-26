@@ -217,6 +217,20 @@ footer .maru img{width:158px}
 footer .maru a{display:inline-block}
 footer .maru+p{margin-top:1.4em}
 
+/* 佐賀のアルバム */
+.album{padding:0 var(--pad) var(--gap)}
+.album>p{margin-bottom:34px}
+.album ul{display:grid;grid-template-columns:1fr 1fr;gap:34px 14px}
+.album a{display:block;text-decoration:none}
+.album img{aspect-ratio:4/3;object-fit:cover;margin-bottom:12px}
+.album time,.album small,#akeru time{display:block;font-size:10px;line-height:1.8;color:var(--sub);letter-spacing:.08em}
+.album b{display:block;font-weight:500;font-size:13px;line-height:1.8;letter-spacing:.05em;margin:2px 0}
+#akeru{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:#fff;color:var(--ink);padding:64px 0 90px;overflow-y:auto;overscroll-behavior:contain}
+#akeru>time,#akeru h3{margin-left:var(--pad);margin-right:var(--pad)}
+#akeru h3{font-size:17px;margin-bottom:28px}
+#akeru img{margin-bottom:10px;background:var(--sign)}
+.tojiru{position:fixed;top:12px;right:14px;z-index:1;border:0;border-radius:20px;background:rgba(255,255,255,.92);color:inherit;font:inherit;font-size:13px;line-height:1;padding:14px 16px;cursor:pointer}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.tsuite,.mb{display:none}}
 
@@ -286,4 +300,7 @@ footer .maru+p{margin-top:1.4em}
  .tsuite svg{position:static;margin:0}
  .tsuite:hover{color:var(--red)}
  footer{padding-top:90px;font-size:13px}
+ .album{padding-top:40px}.album ul{grid-template-columns:repeat(4,1fr);gap:48px 28px}
+ .album img{transition:opacity .3s}.album a:hover img{opacity:.8}.album a:hover b{color:var(--red)}
+ #akeru{padding:90px max(var(--pad),calc(50vw - 460px))}#akeru>time,#akeru h3{margin-left:0;margin-right:0}#akeru h3{font-size:22px}#akeru img{margin-bottom:24px}
 }
