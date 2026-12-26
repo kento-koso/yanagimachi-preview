@@ -246,7 +246,7 @@ document.querySelector('form').addEventListener('submit',e=>{
     d.showModal(); d.scrollTop=0; document.body.style.overflow='hidden'; history.pushState({al:1},'');
   });
   // 「よかね」：送り先（YOKA）が空のあいだは出さない。?yoka を付けると見た目だけ確かめられる
-  const YOKA='',yk=d.querySelector('.yk'),yb=yk.querySelector('button'),ym=yk.querySelector('span'),me=/[?&]yoka\b/.test(location.search);
+  const YOKA='https://script.google.com/macros/s/AKfycbzkmaxA0I7oU6ozGHSJ9OWKpWp0-Q3BZWT4z9ReDhYmdDO2WBVzYnOHweCcrO7w1m75cg/exec',yk=d.querySelector('.yk'),yb=yk.querySelector('button'),ym=yk.querySelector('span'),me=/[?&]yoka\b/.test(location.search);
   const has=k=>{try{return localStorage.getItem('yoka-'+k)}catch(e){return null}};
   function yoka(k,t){
     const on=v=>{yb.classList.toggle('on',v);yb.setAttribute('aria-pressed',v);ym.textContent=v?'ありがとうございます。':''};
