@@ -120,6 +120,22 @@ input,textarea{width:100%;font:500 16px/1.7 var(--min);letter-spacing:.06em;colo
 textarea{min-height:88px;resize:vertical;display:block}
 form button{display:block;width:100%;font:500 15px/1 var(--min);letter-spacing:.2em;color:#fff;background:var(--ink);border:0;padding:21px;cursor:pointer}
 form button:hover{background:var(--red)}
+/* 便箋：罫線の幅は --k でそろえる */
+.bin{--k:40px;position:relative;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(38,38,43,.07);padding:30px 22px 26px}
+.bin::before{content:"";position:absolute;inset:5px;border:1px solid var(--red);opacity:.35;pointer-events:none}
+.ate{font-size:18px;line-height:1.6;letter-spacing:.14em;min-height:76px;padding:14px 84px 0 0}
+.kitte{position:absolute;right:20px;top:20px;width:62px;padding:6px 8px 2px;text-align:center;background:#f8e9e6;border:4px dotted #fff;transform:rotate(3deg)}
+.kitte small{display:block;font-size:9px;line-height:1.8;letter-spacing:.1em;color:var(--red)}
+.bin label{margin:0;color:var(--sub);font-size:12px}
+.bin textarea{min-height:calc(var(--k)*6);line-height:var(--k);padding:0;margin:0;border:0;field-sizing:content;resize:none;background:repeating-linear-gradient(transparent 0 calc(var(--k) - 1px),#e3b9b4 calc(var(--k) - 1px) var(--k)) local}
+.na{display:flex;align-items:baseline;gap:14px;margin:24px 0 0 auto;width:min(100%,270px)}
+.na label{flex:none}.bin input{margin:0;padding:4px 0;border-color:#e3b9b4}
+.bin ::placeholder{color:#767680;opacity:1;font-size:14px}
+.bin textarea:focus,.bin input:focus{outline:0}.bin:focus-within{border-color:var(--red)}
+form button svg{display:inline-block;width:24px;vertical-align:-.25em;margin-right:14px;fill:none;stroke:currentColor;stroke-width:1.4}
+.tegami button{margin-top:22px;letter-spacing:.12em}
+.chu{margin-top:12px;font-size:12px;line-height:1.8;color:var(--sub);text-align:center}
+.msg:empty{display:none}
 .msg{margin-top:18px;font-size:12px;line-height:1.9;overflow-wrap:anywhere}
 
 /* 下のページ共通 */
@@ -309,7 +325,7 @@ footer .maru+p{margin-top:1.4em}
  .koto{grid-template-columns:repeat(4,1fr);gap:28px}
  .koto li{font-size:16px}
  .ask{display:grid;grid-template-columns:5fr 6fr;gap:8vw}
- form{margin:0}form button{width:260px}
+ form{margin:0}form button{width:100%}.bin{padding:38px 40px 34px}.kitte{right:32px;top:28px}
  .top,.ph{display:grid;grid-template-columns:5fr 6fr;gap:5vw;align-items:center}
  .top{padding-top:60px}
  .top>div,.ph>div{padding-bottom:0;padding-right:0}

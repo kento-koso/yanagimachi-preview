@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700&family=Zen+Old+Mincho:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=s15">
+<link rel="stylesheet" href="style.css?v=s16">
 </head>
 <body>
 
@@ -102,13 +102,17 @@
     <li><img src="img/koto-shaberu.jpg" alt="畳の部屋の、丸いちゃぶ台" width="900" height="675" loading="lazy">ただ、喋りに来る</li></ul>
 </section>
 <section class="ask" id="renraku">
-  <div><h3>なんでも、<br>ご連絡ください。</h3><p>このホームページに載せたいこと。<br>ここで、やってみたいこと。<br>柳町のお知らせや、ただのごあいさつでも。</p><p class="ato"><a class="go" href="machi.html">柳町のひとたち</a></p></div>
-  <form>
-    <label for="m">載せたいこと、やってみたいことなど</label>
-    <textarea id="m" name="message" required></textarea>
-    <label for="c">お名前（なくてもかまいません）</label>
-    <input id="c" name="name" autocomplete="name">
-    <button>メールで送る</button>
+  <div><h3>なんでも、<br>ご連絡ください。</h3><p>このホームページに載せたいこと。<br>ここで、やってみたいこと。<br>柳町のお知らせや、ただのごあいさつでも。</p></div>
+  <form class="tegami">
+    <div class="bin">
+      <p class="ate">大丸進物店 御中</p>
+      <div class="kitte" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#daimaru"/></svg><small>メール</small></div>
+      <label for="m">載せたいこと、やってみたいことなど</label>
+      <textarea id="m" name="message" rows="6" required placeholder="ここに、お書きください。"></textarea>
+      <div class="na"><label for="c">お名前</label><input id="c" name="name" autocomplete="name" placeholder="なくてもかまいません"></div>
+    </div>
+    <button><svg viewBox="0 0 28 20" aria-hidden="true"><path d="M1 1h26v18H1zM1 1l13 10L27 1"/></svg>この手紙をメールで送る</button>
+    <p class="chu">押すと、お使いのメールの画面がひらきます。</p>
     <p class="msg" role="status"></p>
   </form>
 </section>
