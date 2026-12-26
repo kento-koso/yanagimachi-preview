@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700&family=Zen+Old+Mincho:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=s10">
+<link rel="stylesheet" href="style.css?v=s11">
 </head>
 <body>
 
@@ -183,7 +183,7 @@
 </section>
 </div>
 </main>
-<dialog id="akeru" aria-labelledby="ak"><button type="button" class="tojiru">閉じる</button><time></time><h3 id="ak"></h3><div></div></dialog>
+<dialog id="akeru" aria-labelledby="ak"><button type="button" class="tojiru">閉じる</button><time></time><h3 id="ak"></h3><div></div><p class="yk" hidden><button type="button" class="yoka" aria-pressed="false">よかね</button><span role="status"></span></p></dialog>
 
 <footer>
   <p class="maru"><a href="index.html"><img src="img/logo-moji.svg" alt="大正八年創業 大丸進物店" width="640" height="268" loading="lazy"></a></p>
@@ -242,8 +242,23 @@ document.querySelector('form').addEventListener('submit',e=>{
     tm.textContent=a.querySelector('time').textContent; h.textContent=t;
     box.replaceChildren(...a.dataset.s.split(' ').map((z,n)=>{
       const m=new Image(),[w,g]=z.split('x'); m.loading=n<2?'eager':'lazy'; m.width=w; m.height=g; m.alt=`${t}（${n+1}枚目）`; m.src=`img/al/${a.dataset.k}/${n+1}.jpg`; return m}));
+    yoka(a.dataset.k,t);
     d.showModal(); d.scrollTop=0; document.body.style.overflow='hidden'; history.pushState({al:1},'');
   });
+  // 「よかね」：送り先（YOKA）が空のあいだは出さない。?yoka を付けると見た目だけ確かめられる
+  const YOKA='',yk=d.querySelector('.yk'),yb=yk.querySelector('button'),ym=yk.querySelector('span'),me=/[?&]yoka\b/.test(location.search);
+  const has=k=>{try{return localStorage.getItem('yoka-'+k)}catch(e){return null}};
+  function yoka(k,t){
+    const on=v=>{yb.classList.toggle('on',v);yb.setAttribute('aria-pressed',v);ym.textContent=v?'ありがとうございます。':''};
+    yk.hidden=!YOKA&&!me; on(!!has(k));
+    yb.onclick=()=>{
+      if(yb.classList.contains('on')) return; on(true);
+      if(!YOKA) return;
+      fetch(YOKA,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({k,t})})
+        .then(()=>{try{localStorage.setItem('yoka-'+k,1)}catch(e){}})
+        .catch(()=>{on(false);ym.textContent='送れませんでした。もう一度押してください。'});
+    };
+  }
   const shut=()=>history.back();
   d.querySelector('.tojiru').addEventListener('click',shut);
   d.addEventListener('cancel',e=>{e.preventDefault();shut()});
