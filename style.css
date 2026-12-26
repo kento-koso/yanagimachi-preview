@@ -127,6 +127,7 @@ form button:hover{background:var(--red)}
 .kitte small{display:block;font-size:9px;line-height:1.8;letter-spacing:.1em;color:var(--red)}
 .bin label{margin:0;color:var(--sub);font-size:12px}
 .bin>label{display:flex;align-items:flex-end;min-height:62px;padding-right:80px;font-size:13px;line-height:1.8;color:var(--ink)}
+.bin label small{display:block;margin:6px 0 4px -.5em;font-size:12px;color:var(--sub)}
 .bin textarea{min-height:calc(var(--k)*6);line-height:var(--k);padding:0;margin:0;border:0;field-sizing:content;resize:none;background:repeating-linear-gradient(transparent 0 calc(var(--k) - 1px),#e3b9b4 calc(var(--k) - 1px) var(--k)) local}
 .na{display:flex;align-items:baseline;gap:14px;margin:24px 0 0 auto;width:min(100%,270px)}
 .na label{flex:none}.bin input{margin:0;padding:4px 0;border-color:#e3b9b4}
