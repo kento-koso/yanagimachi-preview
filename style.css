@@ -71,21 +71,6 @@ figcaption small{display:block;font-size:10px;color:var(--sub);letter-spacing:.0
 #annai,#machi{scroll-margin-top:30px}
 .ato{margin-top:34px}
 
-.yoto{border-top:1px solid var(--line);margin-bottom:26px}
-.yoto li{border-bottom:1px solid var(--line)}
-.yoto button{position:relative;width:100%;display:grid;grid-template-columns:7.6em 1fr;gap:12px;padding:17px 22px 17px 0;border:0;background:none;color:inherit;font:inherit;line-height:1.9;letter-spacing:.08em;text-align:left;cursor:pointer}
-.yoto button span+span{font-size:13px;letter-spacing:.07em}
-.yoto button::before,.yoto button::after{content:"";position:absolute;right:2px;top:50%;width:11px;height:1px;background:var(--sub);transition:transform .3s}
-.yoto button::after{transform:rotate(90deg)}
-.yoto .on button::after{transform:none}
-.yoto .on button{color:var(--red)}
-.nk{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s,visibility .4s}
-.yoto .on .nk{grid-template-rows:1fr;visibility:visible}
-.nk>div{overflow:hidden;min-height:0}
-.nk svg{width:210px;margin:8px auto 20px;border:1px solid var(--line);background:#fff}
-.nk text{font-family:var(--min);font-weight:600;fill:var(--ink)}
-.nk p{font-size:13px;line-height:2;padding-bottom:26px}
-
 /* クチコミ */
 .vh{margin-bottom:12px}
 .vh h2{margin:0;font-size:17px}
@@ -279,13 +264,7 @@ footer .maru+p{margin-top:1.4em}
  .shelves li:nth-child(3){grid-column:9/12;margin-top:0;border:0}
  .shelves li:nth-child(4){grid-column:1/8;grid-row:2;margin-top:130px}
  .hyo dd{font-size:15px}
- .goyo{position:relative;min-height:480px;align-content:start}
- .yoto button{padding:20px 0}.yoto button span+span{font-size:15px}
- .yoto button::before,.yoto button::after{display:none}
- .nk,.yoto .on .nk{display:block;position:absolute;left:var(--pad);top:88px;width:min(300px,24vw);opacity:0;transition:opacity .45s,visibility .45s}
- .yoto .on .nk{opacity:1}
- .nk svg{width:100%;margin:0 0 20px}.nk p{padding:0}
- .goyo,.voice{display:grid;grid-template-columns:4fr 8fr;column-gap:4vw}
+ .voice{display:grid;grid-template-columns:4fr 8fr;column-gap:4vw}
  .voice>p{grid-column:2}
  .cards li{padding:32px 0}.say{font-size:20px}
  .annai{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;padding-left:0}
