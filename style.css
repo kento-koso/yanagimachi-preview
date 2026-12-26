@@ -125,8 +125,9 @@ figcaption small{display:block;font-size:10px;color:var(--sub);letter-spacing:.0
 .tsutsumi h2{font-size:clamp(25px,7.6vw,31px);margin-bottom:1.3em}
 .big{font-size:clamp(16px,4.7vw,19px);line-height:2.1;margin-bottom:2em}
 .tsutsumi h3{margin-bottom:1.3em}
-.koto{border-top:1px solid #cfcfd8}
-.koto li{border-bottom:1px solid #cfcfd8;padding:17px 2px;font-size:16px;line-height:1.7}
+.koto{display:grid;grid-template-columns:1fr 1fr;gap:28px 14px}
+.koto li{font-size:14px;line-height:1.8}
+.koto img{margin-bottom:12px}
 .ask{padding:0 var(--pad) var(--gap)}
 form{margin-top:50px}
 label{display:block;font-size:12px;line-height:1.7}
@@ -284,8 +285,8 @@ footer .maru+p{margin-top:1.4em}
  .mapr figure{margin:0}
  .tsutsumi .sec:first-of-type{padding-top:140px}
  .tsutsumi h2{font-size:46px}.big{font-size:27px}
- .koto{display:grid;grid-template-columns:repeat(4,1fr);border:0;gap:3vw}
- .koto li{border-top:1px solid #cfcfd8;border-bottom:0}
+ .koto{grid-template-columns:repeat(4,1fr);gap:28px}
+ .koto li{font-size:16px}
  .ask{display:grid;grid-template-columns:5fr 6fr;gap:8vw}
  form{margin:0}form button{width:260px}
  .top,.ph{display:grid;grid-template-columns:5fr 6fr;gap:5vw;align-items:center}
