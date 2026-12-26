@@ -218,6 +218,14 @@ footer .maru img{width:158px}
 footer .maru a{display:inline-block}
 footer .maru+p{margin-top:1.4em}
 
+/* 各ページへの入口 */
+.iri{margin:0 var(--pad) var(--gap);border-top:1px solid var(--line)}
+.iri a{position:relative;display:grid;grid-template-columns:112px 1fr;gap:18px;align-items:center;padding:14px 26px 14px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.iri a::after{content:"";position:absolute;right:4px;top:50%;width:9px;height:9px;border:solid var(--red);border-width:1px 1px 0 0;transform:translateY(-50%) rotate(45deg)}
+.iri img{aspect-ratio:4/3;object-fit:cover}
+.iri span{font-size:12px;line-height:1.8;color:var(--sub);letter-spacing:.05em}
+.iri b{display:block;font-weight:500;font-size:16px;color:var(--ink);letter-spacing:.1em;margin-bottom:2px}
+
 /* 柳町のお知らせ（写真はすべて同じ大きさ） */
 .oshirase li+li{margin-top:46px}
 .oshirase li[hidden]{display:none}
@@ -318,4 +326,8 @@ footer .maru+p{margin-top:1.4em}
  #akeru{padding:90px max(var(--pad),calc(50vw - 460px))}#akeru>time,#akeru h3{margin-left:0;margin-right:0}#akeru h3{font-size:22px}#akeru img{margin-bottom:24px}
  .oshirase li{display:grid;grid-template-columns:400px 1fr;gap:5vw;align-items:center}
  .oshirase li>img,.nai{margin:0}.oshirase .hi{font-size:15px}.bun p{font-size:14px}.oshirase h3{font-size:21px}
+ .iri{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;border:0}
+ .iri a{display:block;border:0;padding:0}.iri a::after{top:auto;bottom:22px}
+ .iri img{margin-bottom:16px;transition:opacity .3s}.iri a:hover img{opacity:.8}.iri a:hover b{color:var(--red)}
+ .iri span{display:block;font-size:13px;padding-right:30px}.iri b{font-size:18px}
 }
