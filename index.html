@@ -167,9 +167,9 @@
     <li><img src="img/koto-shaberu.jpg" alt="畳の部屋の、丸いちゃぶ台" width="900" height="675" loading="lazy">ただ、喋りに来る</li></ul>
 </section>
 <section class="ask" id="renraku">
-  <div><h3>思いついたことを、<br>聞かせてください。</h3><p>やってみたいこと、柳町の思い出、ただのごあいさつでも。</p><p class="ato"><a class="go" href="machi.html">柳町のひとたち</a></p></div>
+  <div><h3>なんでも、<br>ご連絡ください。</h3><p>このホームページに載せたいこと。<br>ここで、やってみたいこと。<br>柳町のお知らせや、ただのごあいさつでも。</p><p class="ato"><a class="go" href="machi.html">柳町のひとたち</a></p></div>
   <form>
-    <label for="m">思いついたこと</label>
+    <label for="m">載せたいこと、やってみたいことなど</label>
     <textarea id="m" name="message" required></textarea>
     <label for="c">お名前（なくてもかまいません）</label>
     <input id="c" name="name" autocomplete="name">
@@ -260,7 +260,7 @@ document.querySelector('form').addEventListener('submit',e=>{
   const to=['unclouded.valentine.23','gmail.com'].join('@'),v=i=>document.getElementById(i).value.trim();
   const text=`${v('m')}\r\n\r\nお名前：${v('c')}`;
   document.querySelector('.msg').textContent='メールの画面が開きます。そのまま送信してください。開かないときは、'+to+' までお送りください。';
-  location.href='mailto:'+to+'?subject='+encodeURIComponent('まちへの贈り物：思いついたこと')+'&body='+encodeURIComponent(text);
+  location.href='mailto:'+to+'?subject='+encodeURIComponent('大丸進物店のホームページから')+'&body='+encodeURIComponent(text);
 });
 </script>
 <script src="site.js?v=91106f"></script>
