@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700&family=Zen+Old+Mincho:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=s2">
+<link rel="stylesheet" href="style.css?v=s3">
 </head>
 <body>
 
@@ -145,21 +145,16 @@
   <h3>たとえば、こんなこと。</h3>
   <ul class="koto"><li>展示をする</li><li>催しをひらく</li><li>思いついたことを試してみる</li><li>ただ、喋りに来る</li></ul>
 </section>
-<section id="kaku">
-  <div class="sign"><div class="photo"><img src="img/front.jpg" alt="店の看板。左端の一枚だけ、何も書かれていない" loading="lazy"><div class="blank" aria-hidden="true"><span class="word"></span></div></div></div>
-  <div class="ask">
-    <div><h3>店の看板が、<br>一枚あいています。</h3><p>左の端の一枚です。あなたなら、ここに何と書きますか。文字を入れると、上の看板に出てきます。</p><p class="ato"><a class="go" href="machi.html">柳町のひとたちにも、聞いていきます</a></p></div>
-    <form>
-      <label for="w">看板に書きたいこと（8文字まで）</label>
-      <input id="w" name="word" maxlength="8" autocomplete="off" required>
-      <label for="m">ひとこと（なくてもかまいません）</label>
-      <textarea id="m" name="message"></textarea>
-      <label for="c">お名前（なくてもかまいません）</label>
-      <input id="c" name="name" autocomplete="name">
-      <button>メールで送る</button>
-      <p class="msg" role="status"></p>
-    </form>
-  </div>
+<section class="ask" id="renraku">
+  <div><h3>思いついたことを、<br>聞かせてください。</h3><p>やってみたいこと、柳町の思い出、ただのごあいさつでも。</p><p class="ato"><a class="go" href="machi.html">柳町のひとたち</a></p></div>
+  <form>
+    <label for="m">思いついたこと</label>
+    <textarea id="m" name="message" required></textarea>
+    <label for="c">お名前（なくてもかまいません）</label>
+    <input id="c" name="name" autocomplete="name">
+    <button>メールで送る</button>
+    <p class="msg" role="status"></p>
+  </form>
 </section>
 </div>
 </main>
@@ -201,18 +196,13 @@
     requestAnimationFrame(step);
   },{rootMargin:'0px 0px -8% 0px'}).observe(st[0][0]);
 })();
-const w=document.getElementById('w'),words=document.querySelectorAll('.word');
-w.addEventListener('input',()=>{
-  const n=[...w.value].length;
-  words.forEach(e=>{e.textContent=w.value;e.style.fontSize=Math.min(3.2,13/Math.max(n,1))+'cqw'});
-});
 document.querySelector('form').addEventListener('submit',e=>{
   e.preventDefault();
   // 宛先を自動収集されにくいように、送るときに組み立てる
   const to=['unclouded.valentine.23','gmail.com'].join('@'),v=i=>document.getElementById(i).value.trim();
-  const text=`看板に書きたいこと：${v('w')}\r\n\r\nひとこと：\r\n${v('m')}\r\n\r\nお名前：${v('c')}`;
+  const text=`${v('m')}\r\n\r\nお名前：${v('c')}`;
   document.querySelector('.msg').textContent='メールの画面が開きます。そのまま送信してください。開かないときは、'+to+' までお送りください。';
-  location.href='mailto:'+to+'?subject='+encodeURIComponent('まちへの贈り物：看板に書きたいこと')+'&body='+encodeURIComponent(text);
+  location.href='mailto:'+to+'?subject='+encodeURIComponent('まちへの贈り物：思いついたこと')+'&body='+encodeURIComponent(text);
 });
 </script>
 <script src="site.js?v=91106f"></script>
