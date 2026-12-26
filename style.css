@@ -240,6 +240,9 @@ footer .maru+p{margin-top:1.4em}
 .yoka{width:104px;height:104px;border-radius:50%;border:1px solid var(--red);background:#fff;color:var(--red);font:inherit;font-size:19px;letter-spacing:.12em;text-indent:.12em;cursor:pointer;transition:background .25s,color .25s,transform .25s}
 .yoka:active{transform:scale(.94)}
 .yoka.on{background:var(--red);color:#fff;cursor:default}
+.album .yoka{width:auto;height:auto;border-radius:22px;font-size:13px;line-height:1;padding:12px 18px;margin-top:10px;background:none}
+.album .yoka[hidden]{display:none}
+.album .yoka.on{background:var(--red)}
 .yk span{display:block;min-height:2em;margin-top:12px;font-size:12px;color:var(--sub)}
 .tojiru{position:fixed;top:12px;right:14px;z-index:1;border:0;border-radius:20px;background:rgba(255,255,255,.92);color:inherit;font:inherit;font-size:13px;line-height:1;padding:14px 16px;cursor:pointer}
 
