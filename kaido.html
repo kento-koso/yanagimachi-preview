@@ -5,17 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>長崎街道と柳町｜大丸進物店</title>
+<!--lang--><link rel="alternate" hreflang="ja" href="https://kento-koso.github.io/yanagimachi-preview/kaido.html"><link rel="alternate" hreflang="en" href="https://kento-koso.github.io/yanagimachi-preview/en/kaido.html"><link rel="alternate" hreflang="zh-Hans" href="https://kento-koso.github.io/yanagimachi-preview/zh-hans/kaido.html"><link rel="alternate" hreflang="zh-Hant" href="https://kento-koso.github.io/yanagimachi-preview/zh-hant/kaido.html"><link rel="alternate" hreflang="ko" href="https://kento-koso.github.io/yanagimachi-preview/ko/kaido.html"><link rel="alternate" hreflang="x-default" href="https://kento-koso.github.io/yanagimachi-preview/kaido.html"><!--/lang-->
 <meta property="og:title" content="長崎街道と柳町（試作）">
 <meta property="og:description" content="文章は仮のものです">
 <meta property="og:image" content="https://kento-koso.github.io/yanagimachi-preview/img/street.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700&family=Zen+Old+Mincho:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=s23">
+<link rel="stylesheet" href="style.css?v=s24">
 </head>
 <body>
 <p class="draft">試作です。文章はまだ仮のものです。</p>
-<header class="hd"><a class="logo" href="index.html"><img src="img/logo.svg" alt="大丸進物店" width="751" height="364"></a><button class="mb" type="button" aria-expanded="false" aria-controls="menu" aria-label="メニューを開く"><i></i><i></i><i></i></button><nav id="menu" aria-label="ページ"><a href="index.html#oshirase">お知らせ</a><a href="index.html#annai">お店</a><a href="shinmotsu.html">進物</a><a href="kaido.html" aria-current="page">長崎街道</a><a class="machi" href="index.html#machi">まちへの贈り物</a><a class="machi" href="machi.html">柳町のひとたち</a></nav></header>
+<header class="hd"><a class="logo" href="index.html"><img src="img/logo.svg" alt="大丸進物店" width="751" height="364"></a><nav class="lang" aria-label="Language"><a href="kaido.html" lang="ja" hreflang="ja" title="日本語" aria-current="true">日本語</a><a href="en/kaido.html" lang="en" hreflang="en" title="English">EN</a><a href="zh-hans/kaido.html" lang="zh-Hans" hreflang="zh-Hans" title="简体中文">简体</a><a href="zh-hant/kaido.html" lang="zh-Hant" hreflang="zh-Hant" title="繁體中文">繁體</a><a href="ko/kaido.html" lang="ko" hreflang="ko" title="한국어">한국어</a></nav><button class="mb" type="button" aria-expanded="false" aria-controls="menu" aria-label="メニューを開く"><i></i><i></i><i></i></button><nav id="menu" aria-label="ページ"><a href="index.html#oshirase">お知らせ</a><a href="index.html#annai">お店</a><a href="shinmotsu.html">進物</a><a href="kaido.html" aria-current="page">長崎街道</a><a class="machi" href="index.html#machi">まちへの贈り物</a><a class="machi" href="machi.html">柳町のひとたち</a></nav></header>
 <main>
 
 <header class="top">
@@ -123,7 +124,8 @@
 <script>
 // 街道の線：長崎から小倉へ伸びる
 (()=>{
-  const m=document.querySelector('.map'),p=m.querySelector('.way1'),L=p.getTotalLength();
+  const m=document.querySelector('.map'); if(!m)return;
+  const p=m.querySelector('.way1'),L=p.getTotalLength();
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const st=[...m.querySelectorAll('.st')].map(e=>{
     let b=1e9,at=0;
@@ -146,6 +148,6 @@
   },{rootMargin:'0px 0px -8% 0px'}).observe(st[0][0]);
 })();
 </script>
-<script src="site.js?v=691ab4"></script>
+<script src="site.js?v=94a078"></script>
 </body>
 </html>

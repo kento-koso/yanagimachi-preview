@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>大丸進物店｜佐賀・柳町の贈り物の店</title>
+<!--lang--><link rel="alternate" hreflang="ja" href="https://kento-koso.github.io/yanagimachi-preview/"><link rel="alternate" hreflang="en" href="https://kento-koso.github.io/yanagimachi-preview/en/"><link rel="alternate" hreflang="zh-Hans" href="https://kento-koso.github.io/yanagimachi-preview/zh-hans/"><link rel="alternate" hreflang="zh-Hant" href="https://kento-koso.github.io/yanagimachi-preview/zh-hant/"><link rel="alternate" hreflang="ko" href="https://kento-koso.github.io/yanagimachi-preview/ko/"><link rel="alternate" hreflang="x-default" href="https://kento-koso.github.io/yanagimachi-preview/"><!--/lang-->
 <meta property="og:title" content="大丸進物店（試作）">
 <meta property="og:description" content="文章は仮のものです">
 <meta property="og:type" content="website">
@@ -13,12 +14,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700&family=Zen+Old+Mincho:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=s23">
+<link rel="stylesheet" href="style.css?v=s24">
 </head>
 <body>
 
 <p class="draft">試作です。文章はまだ仮のものです。</p>
-<header class="hd top0"><a class="logo" href="index.html"><img src="img/logo.svg" alt="大丸進物店" width="751" height="364"></a><button class="mb" type="button" aria-expanded="false" aria-controls="menu" aria-label="メニューを開く"><i></i><i></i><i></i></button><nav id="menu" aria-label="ページ"><a href="index.html#oshirase">お知らせ</a><a href="index.html#annai">お店</a><a href="shinmotsu.html">進物</a><a href="kaido.html">長崎街道</a><a class="machi" href="index.html#machi">まちへの贈り物</a><a class="machi" href="machi.html">柳町のひとたち</a></nav></header>
+<header class="hd top0"><a class="logo" href="index.html"><img src="img/logo.svg" alt="大丸進物店" width="751" height="364"></a><nav class="lang" aria-label="Language"><a href="index.html" lang="ja" hreflang="ja" title="日本語" aria-current="true">日本語</a><a href="en/index.html" lang="en" hreflang="en" title="English">EN</a><a href="zh-hans/index.html" lang="zh-Hans" hreflang="zh-Hans" title="简体中文">简体</a><a href="zh-hant/index.html" lang="zh-Hant" hreflang="zh-Hant" title="繁體中文">繁體</a><a href="ko/index.html" lang="ko" hreflang="ko" title="한국어">한국어</a></nav><button class="mb" type="button" aria-expanded="false" aria-controls="menu" aria-label="メニューを開く"><i></i><i></i><i></i></button><nav id="menu" aria-label="ページ"><a href="index.html#oshirase">お知らせ</a><a href="index.html#annai">お店</a><a href="shinmotsu.html">進物</a><a href="kaido.html">長崎街道</a><a class="machi" href="index.html#machi">まちへの贈り物</a><a class="machi" href="machi.html">柳町のひとたち</a></nav></header>
 <main>
 <div class="kv">
   <img src="img/front.jpg" alt="大丸進物店の正面。看板に、記念品、贈答品とある">
@@ -169,7 +170,7 @@ document.querySelector('form').addEventListener('submit',e=>{
   location.href='mailto:'+to+'?subject='+encodeURIComponent('大丸進物店のホームページから')+'&body='+encodeURIComponent(text);
 });
 </script>
-<script src="site.js?v=691ab4"></script>
+<script src="site.js?v=94a078"></script>
 <script>
 // アルバム：表紙を押すと、中の写真を全部ひらく（「戻る」でも閉じる）
 (()=>{
@@ -180,13 +181,14 @@ document.querySelector('form').addEventListener('submit',e=>{
     tm.textContent=a.querySelector('time').textContent; h.textContent=t;
     box.replaceChildren(...a.dataset.s.split(' ').map((z,n)=>{
       const m=new Image(),[w,g]=z.split('x'); m.loading=n<2?'eager':'lazy'; m.width=w; m.height=g; m.alt=`${t}（${n+1}枚目）`; m.src=`img/al/${a.dataset.k}/${n+1}.jpg`; return m}));
-    yoka(a.dataset.k,t);
+    yoka(a.dataset.k,na(a.querySelector('b')));
     d.showModal(); d.scrollTop=0; document.body.style.overflow='hidden'; history.pushState({al:1},'');
   });
   // 「よかね」：送り先（YOKA）が空のあいだは出さない。?yoka を付けると見た目だけ確かめられる
   const YOKA='https://script.google.com/macros/s/AKfycbzkmaxA0I7oU6ozGHSJ9OWKpWp0-Q3BZWT4z9ReDhYmdDO2WBVzYnOHweCcrO7w1m75cg/exec',yk=d.querySelector('.yk'),yb=yk.querySelector('button'),ym=yk.querySelector('span'),me=/[?&]yoka\b/.test(location.search);
   const has=k=>{try{return localStorage.getItem('yoka-'+k)}catch(e){return null}},pressed={};
   const cards=[...document.querySelectorAll('.album li')],card=k=>cards.find(l=>l.querySelector('a').dataset.k===k).querySelector('.yoka');
+  const na=b=>b.dataset.t||b.textContent; // お知らせメールには、もとの日本語の題を送る
   let now='';
   // 一覧のボタンと、開いたときのボタンを、いつも同じ状態にそろえる
   function paint(k,msg){
@@ -204,7 +206,7 @@ document.querySelector('form').addEventListener('submit',e=>{
   function yoka(k,t){now=k;yk.hidden=!YOKA&&!me;yb.onclick=()=>osu(k,t);paint(k)}
   if(YOKA||me) cards.forEach(l=>{
     const b=l.querySelector('.yoka'),k=l.querySelector('a').dataset.k,t=l.querySelector('b').textContent;
-    b.hidden=false; b.setAttribute('aria-label',`${t}に、よかね`); b.onclick=()=>osu(k,t); paint(k);
+    b.hidden=false; b.setAttribute('aria-label',`${t}に、よかね`); b.onclick=()=>osu(k,na(l.querySelector('b'))); paint(k);
   });
   const shut=()=>history.back();
   d.querySelector('.tojiru').addEventListener('click',shut);

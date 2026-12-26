@@ -23,6 +23,11 @@ figcaption small{display:block;font-size:10px;color:var(--sub);letter-spacing:.0
 .draft{font-size:10px;line-height:1.6;color:var(--sub);text-align:center;padding:7px 10px;background:var(--sign);letter-spacing:.06em}
 .hd{padding:18px var(--pad) 16px}
 .logo{display:block;width:92px}
+.lang{position:absolute;top:47px;right:68px;display:flex;gap:9px;font-size:11px;line-height:44px;letter-spacing:.02em;white-space:nowrap}
+.lang a{color:var(--sub);text-decoration:none;padding:0 1px}
+.lang a[aria-current]{color:var(--red)}
+@media(max-width:379px){.lang{gap:5px;font-size:10px}}
+.top0 .lang{right:auto;left:var(--pad);gap:14px}
 .mb{position:fixed;z-index:30;top:46px;right:13px;width:50px;height:46px;border:0;border-radius:23px;padding:0;background:rgba(255,255,255,.86);cursor:pointer}
 .mb i{position:absolute;left:12px;width:26px;height:1px;background:var(--ink);box-shadow:0 0 0 .5px rgba(255,255,255,.75);transition:transform .3s,opacity .2s}
 .mb i:nth-child(1){top:18px}.mb i:nth-child(2){top:23px}.mb i:nth-child(3){top:28px}
@@ -303,6 +308,20 @@ footer .maru+p{margin-top:1.4em}
 .yk span{display:block;min-height:2em;margin-top:12px;font-size:12px;color:var(--sub)}
 .tojiru{position:fixed;top:12px;right:14px;z-index:1;border:0;border-radius:20px;background:rgba(255,255,255,.92);color:inherit;font:inherit;font-size:13px;line-height:1;padding:14px 16px;cursor:pointer}
 
+/* 言語ごとの字と組み方 */
+:root:lang(zh-Hans){--min:"Noto Serif SC","Songti SC",SimSun,serif}
+:root:lang(zh-Hant){--min:"Noto Serif TC","Songti TC",PMingLiU,serif}
+:root:lang(ko){--min:"Noto Serif KR",AppleMyungjo,Batang,serif}
+:root:lang(en){--min:"Times New Roman",Times,serif}
+:root:lang(zh-Hans) body,:root:lang(zh-Hant) body{word-break:normal;letter-spacing:.06em}
+:root:lang(ko) body{word-break:keep-all;letter-spacing:0}
+:root:lang(en) body{word-break:normal;letter-spacing:.01em;font-size:15.5px;line-height:1.85}
+:root:lang(en) main *,:root:lang(en) nav.iri *,:root:lang(en) footer *,:root:lang(en) dialog *{letter-spacing:.01em}
+:root:lang(ko) main *,:root:lang(ko) nav.iri *,:root:lang(ko) footer *,:root:lang(ko) dialog *,:root:lang(ko) #menu a{letter-spacing:0}
+:root:lang(en) #menu a{letter-spacing:.02em}
+:root:lang(en) .kv h1,:root:lang(ko) .kv h1{writing-mode:horizontal-tb;right:auto;left:14px;align-items:flex-start;gap:7px;font-size:clamp(14px,4vw,17px)}
+:root:lang(en) .kv h1 span,:root:lang(ko) .kv h1 span{padding:8px 11px}
+:root:lang(en) .kv h1 span+span,:root:lang(ko) .kv h1 span+span{margin:0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after{transition:none!important;animation:none!important}}
 @media print{.tsuite,.mb{display:none}}
 
@@ -318,6 +337,9 @@ footer .maru+p{margin-top:1.4em}
  #menu{position:static;visibility:visible;opacity:1;padding:0;display:flex;gap:40px;overflow:visible}
  #menu a,#menu a:not(.machi)+.machi{font-size:15px;padding:4px 0;margin:0;letter-spacing:.12em}
  #menu a:not(.machi)+.machi{padding-left:40px}
+ .lang,.top0 .lang{top:36px;left:auto;right:var(--pad);line-height:20px;gap:14px;font-size:12px}.hd{position:relative;padding-top:48px}
+ :root:lang(en) .kv h1,:root:lang(ko) .kv h1{left:7vw;font-size:23px;gap:10px}
+ :root:lang(en) #menu,:root:lang(ko) #menu{gap:28px}
  #menu a:not(.machi)+.machi::before{left:0;top:.45em;width:1px;height:1.4em}
  #menu a:hover{color:var(--red)}
  .kv{margin-right:0}
