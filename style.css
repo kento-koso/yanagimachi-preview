@@ -218,16 +218,17 @@ footer .maru img{width:158px}
 footer .maru a{display:inline-block}
 footer .maru+p{margin-top:1.4em}
 
-/* 柳町のお知らせ */
-.oshirase ul{border-top:1px solid var(--line)}
-.oshirase li{padding:26px 0 30px;border-bottom:1px solid var(--line)}
+/* 柳町のお知らせ（写真はすべて同じ大きさ） */
+.oshirase li+li{margin-top:46px}
 .oshirase li[hidden]{display:none}
-.oshirase .hi{color:var(--red);font-size:13px;line-height:1.9;letter-spacing:.06em;margin-bottom:8px}
+.oshirase li>img,.nai{aspect-ratio:4/3;object-fit:cover;margin-bottom:18px}
+.nai{display:grid;place-items:center;background:var(--sign)}
+.nai img{width:44%}
+.oshirase .hi{color:var(--red);font-size:13px;line-height:1.9;letter-spacing:.06em;margin-bottom:6px}
 .oshirase .hi span{display:inline-block}
 .oshirase h3{margin-bottom:.6em}
-.oshirase div p{font-size:13px;margin-top:0}
-.nashi{padding-top:24px}
-.oshirase div .ato{margin-top:1.2em}
+.bun p{font-size:13px;margin-top:0}
+.bun .ato{margin-top:1.2em}
 
 /* 佐賀のアルバム */
 .album{padding:0 var(--pad) var(--gap)}
@@ -315,5 +316,6 @@ footer .maru+p{margin-top:1.4em}
  .album{padding-top:40px}.album ul{grid-template-columns:repeat(4,1fr);gap:48px 28px}
  .album img{transition:opacity .3s}.album a:hover img{opacity:.8}.album a:hover b{color:var(--red)}
  #akeru{padding:90px max(var(--pad),calc(50vw - 460px))}#akeru>time,#akeru h3{margin-left:0;margin-right:0}#akeru h3{font-size:22px}#akeru img{margin-bottom:24px}
- .oshirase li{display:grid;grid-template-columns:1fr 2fr;gap:4vw;padding:34px 0 38px}.oshirase .hi{font-size:15px;margin:0}.oshirase div p{font-size:14px}
+ .oshirase li{display:grid;grid-template-columns:400px 1fr;gap:5vw;align-items:center}
+ .oshirase li>img,.nai{margin:0}.oshirase .hi{font-size:15px}.bun p{font-size:14px}.oshirase h3{font-size:21px}
 }
