@@ -87,6 +87,18 @@ figcaption small{display:block;font-size:10px;color:var(--sub);letter-spacing:.0
 .cards p.sum{margin-top:8px}
 .cards{margin-bottom:34px}
 
+/* 街道を歩く人たち：同じ行列を2つ並べて、切れ目なく左から右へ */
+.gyo{overflow:hidden;border-bottom:1px solid var(--ink);margin:0 0 90px}
+.gyo div{display:flex;width:max-content;animation:gyo 13s linear infinite}
+.gyo p{display:flex;align-items:flex-end;justify-content:space-around;min-width:100vw;margin:0;flex:none}
+.gyo i{flex:none;height:104px;margin:0 22px -3px;background:0 0/400% 100% no-repeat;animation:koma 1.1s steps(4) infinite}
+.gyo .gyosho{aspect-ratio:285/280;background-image:url(img/aruku-gyosho.webp);animation-delay:-.3s}
+.gyo .furoshiki{aspect-ratio:189/280;background-image:url(img/aruku-furoshiki.webp);animation-delay:-.7s}
+.gyo .tabi{aspect-ratio:202/280;background-image:url(img/aruku-tabi.webp)}
+.gyo .zo{height:132px;aspect-ratio:499/280;background-image:url(img/aruku-zo.webp);animation-duration:1.5s}
+@keyframes gyo{from{transform:translateX(-50%)}to{transform:none}}
+@keyframes koma{to{background-position:133.333% 0}}
+
 /* 街道の地図 */
 .mapr figure{margin:44px 0 0}
 .map{background:#e3e8ee}
@@ -225,17 +237,6 @@ footer .maru+p{margin-top:1.4em}
 .iri a{position:relative;display:grid;grid-template-columns:112px 1fr;gap:18px;align-items:center;padding:14px 26px 14px 0;border-bottom:1px solid var(--line);text-decoration:none}
 .iri a::after{content:"";position:absolute;right:4px;top:50%;width:9px;height:9px;border:solid var(--red);border-width:1px 1px 0 0;transform:translateY(-50%) rotate(45deg)}
 .iri img{aspect-ratio:4/3;object-fit:cover}
-/* 入口の写真の上を、街道の人が歩く：指やマウスを乗せたとき。スマホでは見えたとき */
-.e{position:relative;display:block;overflow:hidden}
-.aruku{position:absolute;left:0;bottom:5%;height:62px;transform:translateX(-101%);background:0 0/400% 100% no-repeat}
-.gyosho{aspect-ratio:285/280}.iku .gyosho{background-image:url(img/aruku-gyosho.webp)}
-.furoshiki{aspect-ratio:189/280}.iku .furoshiki{background-image:url(img/aruku-furoshiki.webp)}
-.zo{aspect-ratio:499/280}.iku .zo{background-image:url(img/aruku-zo.webp)}
-.tabi{aspect-ratio:202/280}.iku .tabi{background-image:url(img/aruku-tabi.webp)}
-.iku .aruku{animation:iku var(--t,4.2s) linear var(--d,0s) infinite,koma .96s steps(4) infinite}
-.iku .zo{--t:5.6s;animation-duration:var(--t),1.3s}
-@keyframes iku{to{left:100%;transform:translateX(0)}}
-@keyframes koma{to{background-position:133.333% 0}}
 .iri span{font-size:12px;line-height:1.8;color:var(--sub);letter-spacing:.05em}
 .iri b{display:block;font-weight:500;font-size:16px;color:var(--ink);letter-spacing:.1em;margin-bottom:2px}
 
@@ -368,7 +369,8 @@ footer .maru+p{margin-top:1.4em}
  .oshirase li>img,.nai{margin:0}.oshirase .hi{font-size:15px}.bun p{font-size:14px}.oshirase h3{font-size:21px}
  .iri{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;border:0}
  .iri a{display:block;border:0;padding:0}.iri a::after{top:auto;bottom:22px}
- .e{margin-bottom:16px}.aruku{height:128px;--t:5s}.iku .zo{--t:8.5s}.zo{height:140px}.iri a:hover b{color:var(--red)}
+ .iri img{margin-bottom:16px;transition:opacity .3s}.iri a:hover img{opacity:.8}
+ .gyo i{height:158px;margin:0 40px}.gyo .zo{height:200px}.gyo div{animation-duration:16s}.gyo{margin-bottom:var(--gap)}.iri a:hover b{color:var(--red)}
  .iri span{display:block;font-size:13px;padding-right:30px}.iri b{font-size:18px}
  .yoka:not(.on):hover i{transform:rotate(-8deg) scale(1.08)}
 }
