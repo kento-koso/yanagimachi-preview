@@ -10,12 +10,12 @@
 <meta property="og:image" content="https://kento-koso.github.io/yanagimachi-preview/img/purple.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700&family=Zen+Old+Mincho:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=s2">
 </head>
 <body>
-<p class="draft">これは試作です。文章は仮のもので、お店の方の言葉ではありません。</p>
-<nav aria-label="ページ"><a class="maru" href="index.html"><img src="img/logo.svg" alt="大丸進物店" width="751" height="364"></a><a href="index.html#annai">お店</a><a href="shinmotsu.html" aria-current="page">進物</a><a href="kaido.html">長崎街道</a><a class="machi" href="index.html#machi">まちへの贈り物</a><a class="machi" href="machi.html">柳町のひとたち</a></nav>
+<p class="draft">試作です。文章はまだ仮のものです。</p>
+<header class="hd"><a class="logo" href="index.html"><img src="img/logo.svg" alt="大丸進物店" width="751" height="364"></a><button class="mb" type="button" aria-expanded="false" aria-controls="menu" aria-label="メニューを開く"><i></i><i></i><i></i></button><nav id="menu" aria-label="ページ"><a href="index.html#annai">お店</a><a href="shinmotsu.html" aria-current="page">進物</a><a href="kaido.html">長崎街道</a><a class="machi" href="index.html#machi">まちへの贈り物</a><a class="machi" href="machi.html">柳町のひとたち</a></nav></header>
 <main>
 
 <header class="top">
@@ -83,5 +83,6 @@ function show(i){
 document.querySelectorAll('.pick input').forEach(r=>r.addEventListener('change',()=>show(r.value)));
 show(document.querySelector('.pick input:checked').value);
 </script>
+<script src="site.js?v=91106f"></script>
 </body>
 </html>
