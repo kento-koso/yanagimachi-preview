@@ -227,29 +227,15 @@ footer .maru+p{margin-top:1.4em}
 .iri img{aspect-ratio:4/3;object-fit:cover}
 /* 入口の写真の上を、街道の人が歩く：指やマウスを乗せたとき。スマホでは見えたとき */
 .e{position:relative;display:block;overflow:hidden}
-.e::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(255,255,255,.9) 62%);opacity:0;transition:opacity .5s}
-.michi{position:absolute;z-index:1;left:0;bottom:4%;width:100%;transform:translateX(-101%)}
-.aruku{width:auto;height:44px;overflow:visible;fill:var(--ink);stroke:none;margin-left:auto}
-.zosan{height:52px}
-.aruku path[class]{stroke-linecap:round;stroke-linejoin:round}
-.aruku .r{fill:var(--red)}
-.aruku .s{fill:none;stroke:var(--ink);stroke-width:4.6}.aruku .t{stroke-width:3.6}
-.aruku .z{fill:none;stroke:var(--ink);stroke-width:11}.aruku .k{fill:none;stroke:var(--ink);stroke-width:6.5}
-.aruku .b,.aruku .h{fill:none;stroke:var(--ink);stroke-width:2}.aruku .h{stroke-width:1.5}
-.aruku .w{fill:none;stroke:#fff;stroke-width:1.2}.aruku .g{stroke-width:2.6}.aruku .m{fill:#fff}
-.iku::after{opacity:1}
-.iku .michi{animation:iku var(--t,7s) linear var(--d,0s) infinite}
-.iku .a1{animation:ashi .9s ease-in-out infinite alternate}
-.iku .a2{animation:ashi .9s ease-in-out -.9s infinite alternate-reverse}
-.iku .yure{animation:yure .45s ease-in-out infinite alternate}
-.iku .yu,.iku .tsue,.iku .ha{animation:yu .9s ease-in-out infinite alternate}
-.iku:has(.zosan){--t:11s}
-.iku .zosan .zo .a1,.iku .zosan .zo .a2{animation-duration:1.3s;animation-name:zou}
-@keyframes zou{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
-@keyframes iku{to{transform:translateX(150%)}}
-@keyframes ashi{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
-@keyframes yure{to{transform:translateY(-1.6px)}}
-@keyframes yu{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.aruku{position:absolute;left:0;bottom:5%;height:62px;transform:translateX(-101%);background:0 0/400% 100% no-repeat}
+.gyosho{aspect-ratio:285/280}.iku .gyosho{background-image:url(img/aruku-gyosho.webp)}
+.furoshiki{aspect-ratio:189/280}.iku .furoshiki{background-image:url(img/aruku-furoshiki.webp)}
+.zo{aspect-ratio:499/280}.iku .zo{background-image:url(img/aruku-zo.webp)}
+.tabi{aspect-ratio:202/280}.iku .tabi{background-image:url(img/aruku-tabi.webp)}
+.iku .aruku{animation:iku var(--t,4.2s) linear var(--d,0s) infinite,koma .96s steps(4) infinite}
+.iku .zo{--t:5.6s;animation-duration:var(--t),1.3s}
+@keyframes iku{to{left:100%;transform:translateX(0)}}
+@keyframes koma{to{background-position:133.333% 0}}
 .iri span{font-size:12px;line-height:1.8;color:var(--sub);letter-spacing:.05em}
 .iri b{display:block;font-weight:500;font-size:16px;color:var(--ink);letter-spacing:.1em;margin-bottom:2px}
 
@@ -382,7 +368,7 @@ footer .maru+p{margin-top:1.4em}
  .oshirase li>img,.nai{margin:0}.oshirase .hi{font-size:15px}.bun p{font-size:14px}.oshirase h3{font-size:21px}
  .iri{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;border:0}
  .iri a{display:block;border:0;padding:0}.iri a::after{top:auto;bottom:22px}
- .e{margin-bottom:16px}.aruku{height:84px}.zosan{height:104px}.iri a:hover b{color:var(--red)}
+ .e{margin-bottom:16px}.aruku{height:128px;--t:5s}.iku .zo{--t:8.5s}.zo{height:140px}.iri a:hover b{color:var(--red)}
  .iri span{display:block;font-size:13px;padding-right:30px}.iri b{font-size:18px}
  .yoka:not(.on):hover i{transform:rotate(-8deg) scale(1.08)}
 }

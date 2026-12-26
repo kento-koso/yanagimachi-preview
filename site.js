@@ -8,7 +8,6 @@
 })();
 // 入口の写真の上を、街道の人が歩く
 (()=>{
-  return; // 絵を差し替えるまで止めておく
   const a=[...document.querySelectorAll('.iri a')],e=x=>x.querySelector('.e');
   if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   if(matchMedia('(hover:hover)').matches){
