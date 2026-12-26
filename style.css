@@ -263,6 +263,8 @@ footer .maru+p{margin-top:1.4em}
 @media print{.tsuite,.mb{display:none}}
 
 /* 広い画面 */
+/* スマホのトップは、写真の看板があるので左上のロゴを出さない */
+@media(max-width:899px){.top0{height:70px}.top0 .logo{display:none}}
 @media(min-width:900px){
  :root{--pad:7vw;--gap:170px}
  body{font-size:15px}
